@@ -1,0 +1,2638 @@
+-- Recovered Luau source by Bad emulator
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local localPlayer = Players.LocalPlayer
+
+local function fn()
+    if gethui then
+        local ok, result = pcall(gethui)
+        if ok and result then
+            return result
+        end
+    end
+
+    return localPlayer:WaitForChild("PlayerGui")
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "DXLAN_Splash"
+screenGui.ResetOnSpawn = false
+screenGui.IgnoreGuiInset = true
+screenGui.DisplayOrder = 999999
+
+pcall(function()
+    screenGui.Parent = fn()
+end)
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromScale(1, 1)
+frame.BackgroundColor3 = Color3.new(0, 0, 0)
+frame.BackgroundTransparency = 1
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+local frame2 = Instance.new("Frame")
+frame2.AnchorPoint = Vector2.new(0.5, 0.5)
+frame2.Position = UDim2.fromScale(0.5, 0.5)
+frame2.Size = UDim2.fromOffset(580, 230)
+frame2.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+frame2.BackgroundTransparency = 1
+frame2.BorderSizePixel = 0
+frame2.Parent = screenGui
+Instance.new("UICorner", frame2).CornerRadius = UDim.new(0, 14)
+local uiStroke = Instance.new("UIStroke", frame2)
+uiStroke.Thickness = 3
+uiStroke.Color = Color3.fromRGB(255, 0, 128)
+uiStroke.Transparency = 1
+local textLabel = Instance.new("TextLabel")
+textLabel.Size = UDim2.new(1, -20, 0, 80)
+textLabel.Position = UDim2.fromOffset(10, 10)
+textLabel.BackgroundTransparency = 1
+textLabel.Text = "DXLAN ON TOP"
+textLabel.Font = Enum.Font.GothamBlack
+textLabel.TextScaled = true
+textLabel.TextStrokeTransparency = 1
+textLabel.TextStrokeColor3 = Color3.new(0, 0, 0)
+textLabel.TextTransparency = 1
+textLabel.Parent = frame2
+local textLabel2 = Instance.new("TextLabel")
+textLabel2.Size = UDim2.new(1, -20, 0, 38)
+textLabel2.Position = UDim2.new(0, 10, 0, 100)
+textLabel2.BackgroundTransparency = 1
+textLabel2.Text = "En homenaje a Z"
+textLabel2.Font = Enum.Font.GothamBold
+textLabel2.TextScaled = true
+textLabel2.TextColor3 = Color3.new(1, 1, 1)
+textLabel2.TextTransparency = 1
+textLabel2.Parent = frame2
+local textLabel3 = Instance.new("TextLabel")
+textLabel3.Size = UDim2.new(1, -20, 0, 32)
+textLabel3.Position = UDim2.new(0, 10, 0, 145)
+textLabel3.BackgroundTransparency = 1
+textLabel3.Text = ""
+textLabel3.Font = Enum.Font.GothamBold
+textLabel3.TextScaled = true
+textLabel3.TextColor3 = Color3.fromRGB(180, 200, 255)
+textLabel3.TextTransparency = 1
+textLabel3.Parent = frame2
+local frame3 = Instance.new("Frame")
+frame3.Size = UDim2.new(0.6, 0, 0, 2)
+frame3.Position = UDim2.new(0.2, 0, 1, -18)
+frame3.BackgroundColor3 = Color3.fromRGB(255, 0, 128)
+frame3.BackgroundTransparency = 1
+frame3.BorderSizePixel = 0
+frame3.Parent = frame2
+local flag = true
+
+task.spawn(function()
+    TweenService:Create(frame, TweenInfo.new(0.4), {BackgroundTransparency = 0.35}):Play()
+    TweenService:Create(frame2, TweenInfo.new(0.4), {BackgroundTransparency = 0.05}):Play()
+    TweenService:Create(uiStroke, TweenInfo.new(0.4), {Transparency = 0}):Play()
+    TweenService:Create(textLabel, TweenInfo.new(0.4), {TextTransparency = 0, TextStrokeTransparency = 0.2}):Play()
+    TweenService:Create(textLabel2, TweenInfo.new(0.4), {TextTransparency = 0}):Play()
+    TweenService:Create(frame3, TweenInfo.new(0.4), {BackgroundTransparency = 0}):Play()
+    local now = os.clock()
+
+    while flag do
+        local n = (os.clock() - now) * 0.7 % 1
+        local color = Color3.fromHSV(n, 1, 1)
+        textLabel.TextColor3 = color
+        uiStroke.Color = Color3.fromHSV((n + 0.5) % 1, 1, 1)
+        frame3.BackgroundColor3 = color
+        task.wait(0.03)
+    end
+end)
+
+task.delay(5, function()
+    if not flag then
+        return
+    end
+    TweenService:Create(textLabel2, TweenInfo.new(0.3), {TextTransparency = 1}):Play()
+    task.wait(0.35)
+    if not flag then
+        return
+    end
+    textLabel.Text = "SCRIPT GRATIS"
+    textLabel2.Text = "Si te lo vendieron, te estafaron"
+    textLabel2.TextColor3 = Color3.fromRGB(255, 60, 60)
+    TweenService:Create(textLabel2, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+    textLabel3.Text = "Unete al DC para actualizaciones"
+    TweenService:Create(textLabel3, TweenInfo.new(0.3), {TextTransparency = 0}):Play()
+end)
+
+task.spawn(function()
+    task.wait(9.5)
+    TweenService:Create(frame, TweenInfo.new(0.5), {BackgroundTransparency = 1}):Play()
+    TweenService:Create(frame2, TweenInfo.new(0.5), {BackgroundTransparency = 1}):Play()
+    TweenService:Create(uiStroke, TweenInfo.new(0.5), {Transparency = 1}):Play()
+    TweenService:Create(textLabel, TweenInfo.new(0.5), {TextTransparency = 1, TextStrokeTransparency = 1}):Play()
+    TweenService:Create(textLabel2, TweenInfo.new(0.5), {TextTransparency = 1}):Play()
+    TweenService:Create(textLabel3, TweenInfo.new(0.5), {TextTransparency = 1}):Play()
+    TweenService:Create(frame3, TweenInfo.new(0.5), {BackgroundTransparency = 1}):Play()
+    task.wait(0.6)
+    flag = false
+
+    pcall(function()
+        screenGui:Destroy()
+    end)
+end)
+
+local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua"))()
+
+lib:AddTheme({
+    Name = "Dark",
+    Accent = Color3.fromHex("#18181b"),
+    Background = Color3.fromHex("#101010"),
+    Outline = Color3.fromHex("#FFFFFF"),
+    Text = Color3.fromHex("#FFFFFF"),
+    Placeholder = Color3.fromHex("#7a7a7a"),
+    Button = Color3.fromHex("#52525b"),
+    Icon = Color3.fromHex("#a1a1aa"),
+})
+
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+repeat
+    task.wait()
+until localPlayer and localPlayer.PlayerGui
+
+if not localPlayer.Character then
+    localPlayer.CharacterAdded:Wait()
+end
+
+if getgenv then
+    for i, v in ipairs({
+        "OctHBConn",
+        "OctFOVInput",
+        "OctCharConn",
+        "OctPlrAdded",
+        "OctPlrRemoving",
+    }) do
+        if getgenv()[v] then
+            pcall(function()
+                getgenv()[v]:Disconnect()
+            end)
+        end
+    end
+
+    for i, v in ipairs({"OctFOVGui", "OctESPFolder", "DXLAN_Spoof"}) do
+        if getgenv()[v] then
+            pcall(function()
+                getgenv()[v]:Destroy()
+            end)
+        end
+    end
+end
+
+pcall(function()
+    RunService:UnbindFromRenderStep("OctagonCamLock")
+end)
+
+local tbl = {
+    Enabled = true,
+    Text = "DXLAN ON TOP",
+    Speed = 0.35,
+    Real = localPlayer.Name,
+}
+
+local v = nil
+local flag2 = false
+
+local function fn2(arg)
+    local color = Color3.fromHSV
+    local n = os.clock() * tbl.Speed
+    local n2 = arg or 0
+    return color((n + n2) % 1, 1, 1)
+end
+
+local function fn3(textColor3)
+    if not tbl.Enabled then
+        return
+    end
+    local playerList = CoreGui:FindFirstChild("PlayerList")
+    if not playerList then
+        return
+    end
+
+    for i, descendant in ipairs(playerList:GetDescendants()) do
+        if descendant:IsA("TextLabel") or descendant:IsA("TextButton") then
+            if descendant.Text ~= tbl.Real and descendant.Text ~= localPlayer.DisplayName then
+                if descendant.Text == tbl.Text then
+                    descendant.TextColor3 = textColor3
+                end
+            else
+                descendant.Text = tbl.Text
+                descendant.TextColor3 = textColor3
+            end
+        end
+    end
+end
+
+local function fn4(textColor3)
+    if not tbl.Enabled then
+        return
+    end
+    local playerGui = localPlayer:FindFirstChild("PlayerGui")
+    local mainGui = playerGui and playerGui:FindFirstChild("MainGui")
+    local main = mainGui and mainGui:FindFirstChild("main")
+    local tos = main and main:FindFirstChild("tos")
+    local scroll = tos and tos:FindFirstChild("scroll")
+    if not scroll then
+        return
+    end
+
+    for i, child in ipairs(scroll:GetChildren()) do
+        if child.Name == "sample" then
+            local name = child:FindFirstChild("name")
+
+            if name and name:IsA("TextLabel") then
+                if name.Text ~= tbl.Real and name.Text ~= localPlayer.DisplayName then
+                    if name.Text == tbl.Text then
+                        name.TextColor3 = textColor3
+                    end
+                else
+                    name.Text = tbl.Text
+                    name.TextColor3 = textColor3
+                end
+            end
+        end
+    end
+end
+
+local function fn5()
+    if flag2 then
+        return
+    end
+    flag2 = true
+
+    task.spawn(function()
+        while flag2 and tbl.Enabled do
+            local v2 = fn2()
+            pcall(fn3, v2)
+            pcall(fn4, v2)
+            task.wait(0.05)
+        end
+
+        flag2 = false
+    end)
+end
+
+local function fn6()
+    if v then
+        pcall(function()
+            v:Destroy()
+        end)
+
+        v = nil
+    end
+
+    flag2 = false
+    local character = localPlayer.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+
+    if humanoid then
+        pcall(function()
+            humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.Viewer
+            humanoid.DisplayName = localPlayer.DisplayName
+        end)
+    end
+end
+
+local function fn7()
+    fn6()
+    if not tbl.Enabled then
+        return
+    end
+    local character = localPlayer.Character
+    if not character then
+        return
+    end
+    local head = character:FindFirstChild("Head")
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    if not head or not humanoid then
+        return
+    end
+
+    pcall(function()
+        humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+        humanoid.DisplayName = tbl.Text
+    end)
+
+    local billboardGui = Instance.new("BillboardGui")
+    billboardGui.Name = "DXLAN_IdentitySpoof"
+    billboardGui.Size = UDim2.fromOffset(220, 40)
+    billboardGui.StudsOffset = Vector3.new(0, 2.6, 0)
+    billboardGui.AlwaysOnTop = true
+    billboardGui.ResetOnSpawn = false
+    billboardGui.Parent = head
+    local textLabel4 = Instance.new("TextLabel")
+    textLabel4.Size = UDim2.fromScale(1, 1)
+    textLabel4.BackgroundTransparency = 1
+    textLabel4.Text = tbl.Text
+    textLabel4.TextScaled = true
+    textLabel4.Font = Enum.Font.GothamBlack
+    textLabel4.TextStrokeTransparency = 0
+    textLabel4.TextStrokeColor3 = Color3.new(0, 0, 0)
+    textLabel4.Parent = billboardGui
+    v = billboardGui
+
+    task.spawn(function()
+        while billboardGui and billboardGui.Parent do
+            textLabel4.TextColor3 = fn2()
+            task.wait(0.04)
+        end
+    end)
+
+    fn5()
+end
+
+task.spawn(function()
+    task.wait(0.8)
+    fn7()
+end)
+
+localPlayer.CharacterAdded:Connect(function()
+    task.wait(0.8)
+
+    if tbl.Enabled then
+        fn7()
+    end
+end)
+
+local xxSpin = ReplicatedStorage:WaitForChild("XXSpin")
+local XXNet = require(xxSpin:WaitForChild("XXNet"))
+local fishingAction = xxSpin:WaitForChild("FishingAction")
+local fishingEvent = xxSpin:WaitForChild("FishingEvent")
+
+local function fn8(arg, arg2)
+    for i, v2 in ipairs(arg2) do
+        local v3 = arg:FindFirstChild(v2)
+        if v3 then
+            return v3
+        end
+    end
+end
+
+local v2 = fn8(xxSpin, {
+    "FarmAction",
+    "CollectAction",
+    "HarvestAction",
+    "PickupAction",
+    "GatherAction",
+    "ResourceAction",
+    "FarmEvent",
+    "CollectEvent",
+})
+
+local v3 = v2 or fn8(ReplicatedStorage, {
+    "FarmAction",
+    "CollectAction",
+    "HarvestAction",
+    "PickupAction",
+    "GatherAction",
+    "ResourceAction",
+    "FarmEvent",
+    "CollectEvent",
+})
+
+local v4 = nil
+local v5 = nil
+local flag3 = false
+local flag4 = false
+local flag5 = false
+local v6 = nil
+
+v6 = hookmetamethod(game, "__namecall", function(arg, ...)
+    if getnamecallmethod() == "InvokeServer" and arg == fishingAction then
+        local tbl2 = {...}
+
+        if tbl2[2] == "cast" and typeof(tbl2[4]) == "Vector3" then
+            v4 = tbl2[4]
+            v5 = tbl2[3]
+        end
+    end
+
+    return v6(arg, ...)
+end)
+
+local function fn9()
+    return (math.random(150, 280) + math.random(50, 100)) / 1000
+end
+
+local function fn10()
+    if v5 and v5.Parent then
+        return v5
+    end
+    local v7, v8, v9 = ipairs({localPlayer:FindFirstChildOfClass("Backpack"), localPlayer.Character})
+    local v10 = v9
+    local v11 = v7
+    local v12 = v8
+
+    while true do
+        local v13, v14 = v11(v12, v10)
+        if v13 == nil then
+            break
+        end
+        v10 = v13
+        if not v14 then
+            continue
+        end
+
+        for i, child in ipairs(v14:GetChildren()) do
+            if child:IsA("Tool") and child.Name:lower():find("rod") then
+                return child
+            end
+        end
+
+        v10 = v13
+    end
+end
+
+local function fn11()
+    if not v4 or flag4 then
+        return
+    end
+    local v7 = fn10()
+    if not v7 then
+        return
+    end
+
+    local ok, result = pcall(function()
+        return fishingAction:InvokeServer(XXNet.token(), "cast", v7, v4)
+    end)
+
+    if ok and result then
+        flag4 = true
+    end
+end
+
+fishingEvent.OnClientEvent:Connect(function(arg, arg2, arg3, arg4)
+    if not flag5 then
+        return
+    end
+    local str = tostring(arg):lower()
+
+    if str == "idle" then
+        flag3 = false
+        flag4 = false
+        return
+    end
+
+    if str ~= "bite" or flag3 then
+        return
+    end
+    flag4 = false
+    flag3 = true
+    local num = tonumber(arg4)
+    local n = num or 1
+
+    task.spawn(function()
+        for i = 1, n do
+            task.wait(fn9())
+
+            pcall(function()
+                fishingAction:InvokeServer(XXNet.token(), "reel_step", nil, i)
+            end)
+        end
+
+        task.wait(fn9())
+
+        pcall(function()
+            fishingAction:InvokeServer(XXNet.token(), "finish", nil, true, arg2)
+        end)
+
+        task.wait(math.random(15, 25) / 10)
+        flag3 = false
+        flag4 = false
+        fn11()
+    end)
+end)
+
+task.spawn(function()
+    while task.wait(2) do
+        if flag5 and not flag3 and not flag4 and v4 then
+            fn11()
+        end
+    end
+end)
+
+local flag6 = false
+local flag7 = false
+local n = 0
+local n2 = 60
+local n3 = 1.5
+
+local tbl2 = {
+    "crop",
+    "ore",
+    "wood",
+    "chest",
+    "resource",
+    "node",
+    "plant",
+    "tree",
+}
+
+local function fn12()
+    local character = localPlayer.Character
+    local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+    if not humanoidRootPart then
+        return
+    end
+    local v7 = nil
+    local v8 = n2
+    local v9, v10, v11 = ipairs(workspace:GetDescendants())
+    local v12 = v11
+    local v13 = v9
+    local v14 = v10
+
+    while true do
+        local v15, v16 = v13(v14, v12)
+        if v15 == nil then
+            break
+        end
+        v12 = v15
+
+        if v16:IsA("BasePart") or v16:IsA("Model") then
+            local str = v16.Name:lower()
+            local flag8 = false
+
+            for i, v17 in ipairs(tbl2) do
+                if str:find(v17) then
+                    flag8 = true
+                    break
+                end
+                continue
+            end
+
+            v12 = v15
+
+            if flag8 then
+                local isModel = v16:IsA("Model")
+                local humanoidRootPart2 = isModel and v16:FindFirstChild("HumanoidRootPart") or v16
+
+                if humanoidRootPart2 and humanoidRootPart2.Position then
+                    local magnitude = (humanoidRootPart2.Position - humanoidRootPart.Position).Magnitude
+
+                    if magnitude < v8 then
+                        v7 = v16
+                        v8 = magnitude
+                    end
+                end
+            end
+        end
+    end
+
+    return v7
+end
+
+local function fn13()
+    if not flag6 or flag7 then
+        return
+    end
+
+    if not v3 then
+        flag6 = false
+        return
+    end
+    local v7 = fn12()
+    if not v7 then
+        return
+    end
+    flag7 = true
+
+    task.spawn(function()
+        local ok, result = pcall(function()
+            return v3:InvokeServer(XXNet.token(), "collect", v7)
+        end)
+
+        if ok and result then
+            n = 0
+        else
+            n = n + 1
+
+            if n >= 5 then
+                flag6 = false
+            end
+        end
+
+        task.wait(fn9())
+        flag7 = false
+    end)
+end
+
+task.spawn(function()
+    while task.wait(n3) do
+        if flag6 then
+            fn13()
+        end
+    end
+end)
+
+local tbl3 = {
+    ["Nivel 0"] = Vector3.new(112.88, 254.169, -787.733),
+    ["Nivel 10"] = Vector3.new(569.938, 253.798, -782.562),
+    ["Nivel 20"] = Vector3.new(-357.89, 254.903, 946.916),
+    ["Nivel 70"] = Vector3.new(1693.417, 248.94, 1013.832),
+    ["Nivel 85"] = Vector3.new(2740.788, 255.449, -305.029),
+}
+
+local vector = Vector3.new(-255.788, 256.068, 378.763)
+local str = "Nivel 0"
+local flag8 = false
+local n4 = 180
+local n5 = 10
+
+local function fn14()
+    local character = localPlayer.Character
+    local result = character or localPlayer.CharacterAdded:Wait()
+    return result, result:WaitForChild("Humanoid"), result:WaitForChild("HumanoidRootPart")
+end
+
+local function fn15(arg)
+    local v7, v8, v9 = fn14()
+    v9.CFrame = CFrame.new(arg)
+    task.wait(0.35)
+
+    if v8.Health > 0 then
+        v8.Jump = true
+        v8:ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end
+
+local function fn16()
+    local v7, v8, v9 = fn14()
+    local v10 = nil
+    local huge = math.huge
+
+    for i, descendant in ipairs(workspace:GetDescendants()) do
+        if (descendant:IsA("Seat") or descendant:IsA("VehicleSeat")) and descendant.Occupant == nil then
+            local magnitude = (v9.Position - descendant.Position).Magnitude
+
+            if magnitude < huge then
+                v10 = descendant
+                huge = magnitude
+            end
+        end
+    end
+
+    if v10 then
+        v10:Sit(v8)
+    end
+
+    return v10
+end
+
+local function fn17(arg)
+    local n6 = arg
+
+    while n6 > 0 do
+        if not flag8 then
+            return false
+        end
+        task.wait(1)
+        n6 = n6 - 1
+    end
+
+    return flag8
+end
+
+local tbl4 = {
+    Lock = true,
+    Key = Enum.KeyCode.Q,
+    FOV = 180,
+    MinFOV = 40,
+    MaxFOV = 450,
+    MaxDist = 800,
+    MinDist = 50,
+    MaxDistLimit = 2000,
+    Priority = "Crosshair",
+    Part = "Head",
+    Wall = true,
+    TeamCheck = true,
+    FriendCheck = true,
+    Keep = true,
+    StickyMargin = 30,
+    Deadzone = 3,
+    Smooth = 0.45,
+    MinSm = 0.05,
+    MaxSm = 1,
+    Easing = "Exponential",
+    Prediction = false,
+    PredictionFactor = 0.15,
+    MinPred = 0,
+    MaxPred = 0.6,
+    Humanize = false,
+    HumanizeAmount = 0.08,
+    MinHum = 0,
+    MaxHum = 0.3,
+    TriggerBot = false,
+    TriggerDelay = 0.08,
+    TriggerKeepWalking = true,
+    Rainbow = true,
+    Speed = 0.6,
+    Col = Color3.new(1, 1, 1),
+    SpeedHack = false,
+    RunSpd = 34,
+    JumpHack = false,
+    JumpVal = 61,
+    ESP = false,
+    ESPDist = 1000,
+    Hitbox = false,
+    HBSize = 4,
+    MinHB = 1.5,
+    MaxHB = 30,
+    HitboxPart = "Head",
+}
+
+local vector2 = Vector3.zero
+local n6 = 0
+local n7 = 0
+local tbl5 = {}
+
+local function fn18(arg)
+    if not tbl4.FriendCheck then
+        return false
+    end
+    local str2 = arg.Name:lower()
+    local v7 = tbl5[str2]
+    local flag9 = v7
+
+    if not v7 then
+        local str3 = arg.DisplayName:lower()
+        flag9 = tbl5[str3]
+    end
+
+    if not flag9 then
+        flag9 = false
+    end
+
+    return flag9
+end
+
+local function fn19(arg)
+    if not tbl4.TeamCheck then
+        return false
+    end
+    local flag9 = arg.Team ~= nil and arg.Team == localPlayer.Team
+    return flag9
+end
+
+local function fn20(arg, arg2, arg3)
+    local instance = Instance.new(arg)
+
+    for k, v7 in pairs(arg2) do
+        instance[k] = v7
+    end
+
+    if arg3 then
+        local uiCorner = Instance.new("UICorner", instance)
+        local udim = type(arg3) == "number" and UDim.new(0, arg3) or arg3
+        uiCorner.CornerRadius = udim
+    end
+
+    return instance
+end
+
+local function fn21(parent, arg, arg2, text, arg3, arg4, arg5)
+    local tbl6 = {Size = arg, Position = arg2}
+    local backgroundTransparency = arg5 and 0 or 1
+    tbl6.BackgroundTransparency = backgroundTransparency
+    local color = arg5 or Color3.new()
+    tbl6.BackgroundColor3 = color
+    tbl6.Text = text
+    local color2 = arg4 or Color3.fromRGB(190, 190, 200)
+    tbl6.TextColor3 = color2
+    local textSize = arg3 or 11
+    tbl6.TextSize = textSize
+    tbl6.Font = Enum.Font.GothamBold
+    tbl6.TextXAlignment = Enum.TextXAlignment.Left
+    tbl6.Parent = parent
+    local n8 = arg5 and 6 or nil
+    return fn20("TextLabel", tbl6, n8)
+end
+
+local function fn22(arg, arg2, arg3, arg4, backgroundColor3)
+    local n8 = arg3 - arg2
+    arg.Position = UDim2.fromOffset((arg2.X + arg3.X) * 0.5, (arg2.Y + arg3.Y) * 0.5)
+    arg.Size = UDim2.fromOffset(n8.Magnitude + arg4, arg4)
+    arg.Rotation = math.deg(math.atan(n8.Y, n8.X))
+    arg.BackgroundColor3 = backgroundColor3
+    arg.Visible = true
+end
+
+local v7 = (function()
+    local ok, result = pcall(function()
+        local v7 = gethui
+        local hui = v7 and gethui()
+        return hui
+    end)
+
+    if ok and result then
+        return result
+    end
+    return CoreGui
+end)()
+
+local ScreenGui = fn20("ScreenGui", {
+    Name = "OctagonFOVGui",
+    ResetOnSpawn = false,
+    IgnoreGuiInset = true,
+    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+    Parent = v7,
+})
+
+local Folder = fn20("Folder", {Name = "OctESPFolder", Parent = ScreenGui})
+local tbl6 = {}
+
+for i = 1, 8 do
+    tbl6[i] = fn20("Frame", {
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        BorderSizePixel = 0,
+        Visible = tbl4.Lock,
+        Parent = ScreenGui,
+    })
+end
+
+local v8 = fn21(ScreenGui, UDim2.fromOffset(200, 24), UDim2.new(0.5, -100, 0, 8), "Lock: ON | Target: None", 12, Color3.new(1, 1, 1), Color3.fromRGB(20, 20, 24))
+v8.TextXAlignment = Enum.TextXAlignment.Center
+v8.BackgroundTransparency = 0.25
+local obj = setmetatable({}, {__mode = "k"})
+local obj2 = setmetatable({}, {__mode = "k"})
+local tbl7 = {}
+local color = Color3.new(1, 1, 1)
+local color2 = Color3.fromRGB(255, 205, 35)
+local color3 = Color3.fromRGB(65, 235, 115)
+local v9 = nil
+
+local function fn23(arg)
+    local n8 = math.clamp(arg, 0, 1)
+    if n8 > 0.5 then
+        return Color3.fromRGB(70, 225, 115):Lerp(Color3.fromRGB(250, 205, 45), (1 - n8) * 2)
+    end
+    return Color3.fromRGB(250, 205, 45):Lerp(Color3.fromRGB(240, 65, 65), (0.5 - n8) * 2)
+end
+
+local function fn24(player)
+    if tbl7[player] then
+        local v10, v11, v12 = pairs(tbl7[player])
+        local v13 = v12
+        local v14 = v10
+        local v15 = v11
+
+        while true do
+            local v16, v17 = v14(v15, v13)
+            if v16 == nil then
+                break
+            end
+            v13 = v16
+
+            if typeof(v17) == "Instance" then
+                pcall(function()
+                    v17:Destroy()
+                end)
+            elseif type(v17) == "table" then
+                for k, v18 in pairs(v17) do
+                    if typeof(v18) == "Instance" then
+                        pcall(function()
+                            v18:Destroy()
+                        end)
+                    end
+                end
+
+                v13 = v16
+            end
+        end
+
+        tbl7[player] = nil
+    end
+end
+
+local function fn25(arg, arg2)
+    local tbl8 = {}
+    local tbl9 = {}
+
+    local function fn26(arg3, arg4)
+        local str2 = arg4 and "H" or "B"
+        local str3 = str2 .. arg3
+
+        if not tbl9[str3] then
+            tbl9[str3] = true
+            local tbl10 = {name = arg3, held = arg4}
+            local label = arg4 and "[" .. arg3 .. "]" or arg3
+            tbl10.label = label
+            table.insert(tbl8, tbl10)
+        end
+    end
+
+    if arg2 then
+        for i, child in ipairs(arg2:GetChildren()) do
+            if child:IsA("Tool") then
+                fn26(child.Name, true)
+            end
+        end
+    end
+
+    local backpack = arg:FindFirstChildOfClass("Backpack")
+
+    if backpack then
+        local v10, v11, v12 = ipairs(backpack:GetChildren())
+        local v13 = v12
+        local v14 = v10
+        local v15 = v11
+
+        while true do
+            local v16, v17 = v14(v15, v13)
+            if v16 == nil then
+                break
+            end
+            v13 = v16
+
+            if v17:IsA("Tool") then
+                fn26(v17.Name, false)
+            elseif v17:IsA("Folder") then
+                for i, child in ipairs(v17:GetChildren()) do
+                    fn26(child.Name, false)
+                end
+
+                v13 = v16
+            end
+        end
+    end
+
+    local flag9 = #tbl8 > 0
+    return flag9, tbl8
+end
+
+local function fn26(player)
+    if player == localPlayer then
+        return
+    end
+    fn24(player)
+
+    local Highlight = fn20("Highlight", {
+        FillColor = color,
+        OutlineColor = color,
+        FillTransparency = 0.82,
+        OutlineTransparency = 0.15,
+        DepthMode = Enum.HighlightDepthMode.AlwaysOnTop,
+        Enabled = false,
+        Parent = Folder,
+    })
+
+    local BillboardGui = fn20("BillboardGui", {
+        Size = UDim2.fromOffset(130, 24),
+        StudsOffset = Vector3.new(0, 2.5, 0),
+        AlwaysOnTop = true,
+        Enabled = false,
+        Parent = Folder,
+    })
+
+    local v10 = fn21(BillboardGui, UDim2.new(1, 0, 1, 0), UDim2.new(), player.DisplayName, 14, color)
+    v10.TextXAlignment = Enum.TextXAlignment.Center
+    v10.TextStrokeTransparency = 0.25
+
+    local BillboardGui2 = fn20("BillboardGui", {
+        Size = UDim2.fromOffset(165, 96),
+        StudsOffset = Vector3.new(2.3, 0.2, 0),
+        AlwaysOnTop = true,
+        Enabled = false,
+        Parent = Folder,
+    })
+
+    local Frame = fn20("Frame", {
+        Size = UDim2.new(1, 0, 0, 26),
+        BackgroundTransparency = 1,
+        Parent = BillboardGui2,
+    })
+
+    fn20("UIListLayout", {
+        FillDirection = Enum.FillDirection.Horizontal,
+        Padding = UDim.new(0, 3),
+        VerticalAlignment = Enum.VerticalAlignment.Center,
+        Parent = Frame,
+    })
+
+    local tbl8 = {}
+
+    for i = 1, 4 do
+        local Frame2 = fn20("Frame", {
+            Size = UDim2.fromOffset(22, 22),
+            BackgroundColor3 = Color3.fromRGB(25, 25, 30),
+            BackgroundTransparency = 0.25,
+            BorderSizePixel = 0,
+            Parent = Frame,
+        }, 4)
+
+        local UIStroke = fn20("UIStroke", {Thickness = 1.4, Color = color, Parent = Frame2})
+        local v11 = fn21(Frame2, UDim2.new(1, -2, 1, -2), UDim2.fromOffset(1, 1), "", 9, color)
+        v11.TextXAlignment = Enum.TextXAlignment.Center
+        v11.TextTruncate = Enum.TextTruncate.AtEnd
+        tbl8[i] = {box = Frame2, stroke = UIStroke, txt = v11}
+    end
+
+    local Frame2 = fn20("Frame", {
+        Size = UDim2.new(0.88, 0, 0, 10),
+        Position = UDim2.fromOffset(0, 28),
+        BackgroundColor3 = Color3.fromRGB(20, 20, 25),
+        BackgroundTransparency = 0.2,
+        BorderSizePixel = 0,
+        Parent = BillboardGui2,
+    }, 4)
+
+    fn20("UIStroke", {
+        Thickness = 1,
+        Color = Color3.new(1, 1, 1),
+        Transparency = 0.65,
+        Parent = Frame2,
+    })
+
+    local Frame3 = fn20("Frame", {
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundColor3 = color3,
+        BorderSizePixel = 0,
+        Parent = Frame2,
+    }, 4)
+
+    local v11 = fn21(Frame2, UDim2.new(1, 0, 1, 0), UDim2.new(), "100/100", 8, color)
+    v11.TextXAlignment = Enum.TextXAlignment.Center
+    v11.TextStrokeTransparency = 0.2
+    local v12 = fn21(BillboardGui2, UDim2.new(1, 0, 0, 52), UDim2.fromOffset(0, 41), "", 10, color)
+    v12.TextStrokeTransparency = 0.25
+    v12.TextWrapped = true
+    v12.TextYAlignment = Enum.TextYAlignment.Top
+
+    tbl7[player] = {
+        hl = Highlight,
+        nameBb = BillboardGui,
+        nl = v10,
+        sideBb = BillboardGui2,
+        slots = tbl8,
+        hpFill = Frame3,
+        hpLbl = v11,
+        itemLbl = v12,
+        t1 = fn20("Frame", {
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            BorderSizePixel = 0,
+            Visible = false,
+            Parent = Folder,
+        }),
+        t2 = fn20("Frame", {
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            BorderSizePixel = 0,
+            Visible = false,
+            Parent = Folder,
+        }),
+    }
+end
+
+for i, player in ipairs(Players:GetPlayers()) do
+    fn26(player)
+end
+
+local connection = Players.PlayerAdded:Connect(fn26)
+local connection2 = Players.PlayerRemoving:Connect(fn24)
+
+local function fn27(arg)
+    local v10 = obj[arg]
+
+    if v10 and arg and arg.Parent then
+        pcall(function()
+            arg.Size = v10.sz
+            arg.Transparency = v10.tr
+            arg.CanCollide = v10.cc
+            arg.Massless = v10.ml
+        end)
+
+        obj[arg] = nil
+    end
+end
+
+local function fn28(arg)
+    if not arg then
+        return
+    end
+
+    for i, child in ipairs(arg:GetChildren()) do
+        if child:IsA("BasePart") and obj[child] then
+            fn27(child)
+        end
+    end
+end
+
+local walkSpeed = nil
+local jumpPower = nil
+local v10 = nil
+
+local function fn29()
+    local character = localPlayer.Character
+    local humanoid = character and localPlayer.Character:FindFirstChildOfClass("Humanoid")
+
+    if humanoid then
+        local v11 = walkSpeed
+        local walkSpeed2 = v11 or 16
+        humanoid.WalkSpeed = walkSpeed2
+    end
+end
+
+local function fn30()
+    local character = localPlayer.Character
+    local humanoid = character and localPlayer.Character:FindFirstChildOfClass("Humanoid")
+
+    if humanoid then
+        local v11 = jumpPower
+        local jumpPower2 = v11 or 50
+        humanoid.JumpPower = jumpPower2
+        local v12 = v10
+        local jumpHeight = v12 or 7.2
+        humanoid.JumpHeight = jumpHeight
+    end
+end
+
+local connection3 = localPlayer.CharacterAdded:Connect(function()
+    walkSpeed = nil
+    jumpPower = nil
+    v10 = nil
+end)
+
+local function fn31(arg)
+    if arg == localPlayer then
+        return true
+    end
+
+    if fn19(arg) or fn18(arg) then
+        return true
+    end
+    local character = arg.Character
+    if not character then
+        return true
+    end
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    if humanoid and humanoid.Health > 0 then
+        return false
+    end
+    return true
+end
+
+local function fn32(arg, arg2, arg3, arg4)
+    if not arg then
+        return
+    end
+
+    if arg2 == "Torso" then
+        local upperTorso = arg:FindFirstChild("UpperTorso")
+        local torso = upperTorso or arg:FindFirstChild("Torso") or arg:FindFirstChild("HumanoidRootPart")
+        return torso
+    end
+
+    if arg2 == "Leg" then
+        local leftUpperLeg = arg:FindFirstChild("LeftUpperLeg")
+        local rightUpperLeg = leftUpperLeg or arg:FindFirstChild("RightUpperLeg") or arg:FindFirstChild("LeftLowerLeg") or arg:FindFirstChild("RightLowerLeg") or arg:FindFirstChild("Left Leg") or arg:FindFirstChild("Right Leg") or arg:FindFirstChild("HumanoidRootPart")
+        return rightUpperLeg
+    end
+
+    if arg2 == "Random" then
+        local tbl8 = {}
+
+        for i, v11 in ipairs({
+            "Head",
+            "UpperTorso",
+            "Torso",
+            "HumanoidRootPart",
+            "LowerTorso",
+            "LeftUpperLeg",
+            "RightUpperLeg",
+            "LeftLowerLeg",
+            "RightLowerLeg",
+            "Left Leg",
+            "Right Leg",
+        }) do
+            local v12 = arg:FindFirstChild(v11)
+
+            if v12 and v12:IsA("BasePart") then
+                table.insert(tbl8, v12)
+            end
+        end
+
+        if #tbl8 > 0 then
+            return tbl8[math.random(1, #tbl8)]
+        end
+    elseif arg2 == "Nearest" and arg3 then
+        local v11 = nil
+        local huge = math.huge
+
+        for i, child in ipairs(arg:GetChildren()) do
+            if child:IsA("BasePart") then
+                local v12, v13 = arg3:WorldToViewportPoint(child.Position)
+
+                if v13 and v12.Z > 0 then
+                    local magnitude = (Vector2.new(v12.X, v12.Y) - arg4).Magnitude
+
+                    if magnitude < huge then
+                        v11 = child
+                        huge = magnitude
+                    end
+                end
+            end
+        end
+
+        if v11 then
+            return v11
+        end
+    end
+
+    local head = arg:FindFirstChild("Head")
+    local humanoidRootPart = head or arg:FindFirstChild("HumanoidRootPart")
+    return humanoidRootPart
+end
+
+local function fn33(arg)
+    if not arg then
+        return {}
+    end
+    local hitboxPart = tbl4.HitboxPart
+
+    if hitboxPart == "Head" then
+        local head = arg:FindFirstChild("Head")
+        local isBasePart = head and head:IsA("BasePart")
+
+        if isBasePart then
+            local tbl8 = {}
+            isBasePart = tbl8
+            tbl8[1] = head
+        end
+
+        if not isBasePart then
+            isBasePart = {}
+        end
+
+        return isBasePart
+    end
+
+    if hitboxPart == "Torso" then
+        local upperTorso = arg:FindFirstChild("UpperTorso")
+        local torso = upperTorso or arg:FindFirstChild("Torso") or arg:FindFirstChild("HumanoidRootPart")
+        local isBasePart = torso and torso:IsA("BasePart")
+
+        if isBasePart then
+            local tbl8 = {}
+            isBasePart = tbl8
+            tbl8[1] = torso
+        end
+
+        if not isBasePart then
+            isBasePart = {}
+        end
+
+        return isBasePart
+    end
+
+    if hitboxPart == "Leg" then
+        local tbl8 = {}
+
+        for i, v11 in ipairs({
+            "LeftUpperLeg",
+            "RightUpperLeg",
+            "LeftLowerLeg",
+            "RightLowerLeg",
+            "Left Leg",
+            "Right Leg",
+        }) do
+            local v12 = arg:FindFirstChild(v11)
+
+            if v12 and v12:IsA("BasePart") then
+                table.insert(tbl8, v12)
+            end
+        end
+
+        return tbl8
+    end
+
+    if hitboxPart == "All" then
+        local tbl8 = {}
+
+        for i, v11 in ipairs({
+            "Head",
+            "UpperTorso",
+            "Torso",
+            "HumanoidRootPart",
+            "LowerTorso",
+            "LeftUpperLeg",
+            "RightUpperLeg",
+            "LeftLowerLeg",
+            "RightLowerLeg",
+            "Left Leg",
+            "Right Leg",
+            "LeftUpperArm",
+            "RightUpperArm",
+            "Left Arm",
+            "Right Arm",
+        }) do
+            local v12 = arg:FindFirstChild(v11)
+
+            if v12 and v12:IsA("BasePart") then
+                table.insert(tbl8, v12)
+            end
+        end
+
+        return tbl8
+    end
+
+    if hitboxPart ~= "Random" then
+        return {}
+    end
+    local v11 = obj2[arg]
+    local v12 = v11
+
+    if not v11 then
+        local tbl8 = {}
+
+        for i, v13 in ipairs({
+            "Head",
+            "UpperTorso",
+            "Torso",
+            "HumanoidRootPart",
+            "LowerTorso",
+            "LeftUpperLeg",
+            "RightUpperLeg",
+            "LeftLowerLeg",
+            "RightLowerLeg",
+            "Left Leg",
+            "Right Leg",
+        }) do
+            local v14 = arg:FindFirstChild(v13)
+
+            if v14 and v14:IsA("BasePart") then
+                table.insert(tbl8, v13)
+            end
+        end
+
+        if #tbl8 > 0 then
+            local v13 = tbl8[math.random(1, #tbl8)]
+            v12 = v13
+            obj2[arg] = v13
+        end
+    end
+
+    if not v12 then
+        return {}
+    end
+    local v13 = arg:FindFirstChild(v12)
+    local isBasePart = v13 and v13:IsA("BasePart")
+
+    if isBasePart then
+        local tbl8 = {}
+        isBasePart = tbl8
+        tbl8[1] = v13
+    end
+
+    if not isBasePart then
+        isBasePart = {}
+    end
+
+    return isBasePart
+end
+
+local function fn34(arg)
+    if not tbl4.Prediction then
+        return arg.Position
+    end
+    local assemblyLinearVelocity = arg.AssemblyLinearVelocity
+    local velocity = assemblyLinearVelocity or arg.Velocity
+    if not velocity then
+        return arg.Position
+    end
+    return arg.Position + velocity * tbl4.PredictionFactor
+end
+
+local vector3 = Vector3.new()
+local n8 = 0
+
+local function fn35()
+    if not tbl4.Humanize then
+        return Vector3.new()
+    end
+    local now = os.clock()
+
+    if n8 < now then
+        vector3 = Vector3.new((math.random() - 0.5) * 2 * tbl4.HumanizeAmount, (math.random() - 0.5) * 2 * tbl4.HumanizeAmount, (math.random() - 0.5) * 2 * tbl4.HumanizeAmount)
+        n8 = now + 0.05 + math.random() * 0.1
+    end
+
+    return vector3
+end
+
+local function fn36(arg, arg2, arg3, arg4)
+    if fn31(arg) then
+        return
+    end
+    local character = arg.Character
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    if not humanoid then
+        return
+    end
+    local v11 = fn32(character, tbl4.Part, arg4, arg3)
+    if not v11 or not v11:IsA("BasePart") then
+        return
+    end
+
+    if arg2 and tbl4.MaxDist < (v11.Position - arg2).Magnitude then
+        return
+    end
+    local v12 = fn34(v11)
+    local v13, v14 = arg4:WorldToViewportPoint(v12)
+    if not v14 or v13.Z <= 0 then
+        return
+    end
+    local magnitude = (Vector2.new(v13.X, v13.Y) - arg3).Magnitude
+    if tbl4.FOV < magnitude then
+        return
+    end
+
+    if tbl4.Wall then
+        local raycastParams = RaycastParams.new()
+        raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+        raycastParams.IgnoreWater = true
+        raycastParams.FilterDescendantsInstances = {localPlayer.Character, character}
+        local position = arg4.CFrame.Position
+        if workspace:Raycast(position, v12 - position, raycastParams) then
+            return
+        end
+    end
+
+    return v11, magnitude, v12, humanoid.Health
+end
+
+local function fn37(arg)
+    local character = localPlayer.Character
+    local head = character
+
+    if character then
+        local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+        head = humanoidRootPart or character:FindFirstChild("Head")
+    end
+
+    local position = head and head.Position or arg.CFrame.Position
+    local n9 = arg.ViewportSize * 0.5
+    local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+
+    if tbl4.Keep and v9 then
+        local v11, v12, v13 = fn36(v9, position, n9, arg)
+        if v11 and v12 and v12 <= tbl4.FOV + tbl4.StickyMargin then
+            return v11, v9, v13
+        end
+        v9 = nil
+    end
+
+    local v11 = nil
+    local v12 = nil
+    local v13 = nil
+    local v14 = nil
+
+    for i, player in ipairs(Players:GetPlayers()) do
+        if player ~= localPlayer then
+            local v15, v16, v17, v18 = fn36(player, position, n9, arg)
+
+            if v15 then
+                local magnitude
+
+                if tbl4.Priority == "Distance" and humanoidRootPart then
+                    magnitude = (v15.Position - humanoidRootPart.Position).Magnitude
+                elseif tbl4.Priority == "Health" then
+                    magnitude = v18
+                elseif tbl4.Priority == "Threat" and humanoidRootPart then
+                    magnitude = (v15.Position - humanoidRootPart.Position).Magnitude - (100 - v18) * 2
+                else
+                    magnitude = v16
+                end
+
+                if not v13 or magnitude < v13 then
+                    v13 = magnitude
+                    v11 = player
+                    v12 = v15
+                    v14 = v17
+                end
+            end
+        end
+    end
+
+    v9 = v11
+    return v12, v11, v14
+end
+
+local function fn38(arg, arg2, arg3, arg4)
+    local cFrame = arg.CFrame
+    if arg3 >= 1 then
+        return arg2
+    end
+    local v11 = math.acos(math.clamp(cFrame.LookVector:Dot(arg2.LookVector), -1, 1))
+    if v11 < 0.0005 then
+        return arg2
+    end
+    local n9
+
+    if arg4 == "Linear" then
+        n9 = arg3
+    elseif arg4 == "SmoothStep" then
+        local n10 = math.clamp(v11 * 4, 0, 1)
+        n9 = n10 * n10 * (3 - 2 * n10) * arg3
+    elseif arg4 == "OutQuad" then
+        local n10 = math.clamp(v11 * 4, 0, 1)
+        n9 = (1 - (1 - n10) * (1 - n10)) * arg3
+    elseif arg4 == "OutCubic" then
+        n9 = (1 - (1 - math.clamp(v11 * 4, 0, 1)) ^ 3) * arg3
+    elseif arg4 == "InOutQuad" then
+        local n10 = math.clamp(v11 * 4, 0, 1)
+        local n11 = n10 < 0.5 and 2 * n10 * n10 or 1 - (-2 * n10 + 2) ^ 2 / 2
+        n9 = n11 * arg3
+    else
+        n9 = 1 - math.exp(-arg3 * 15)
+    end
+
+    return cFrame:Lerp(arg2, math.clamp(n9, 0, 1))
+end
+
+local v11 = lib:CreateWindow({
+    Title = "DXLAN FARM",
+    Author = "DXLAN & Z",
+    Folder = "DXLAN_FARM",
+    Theme = "Dark",
+    Acrylic = true,
+    Transparent = true,
+    Background = "https://raw.githubusercontent.com/95msxz/Proyect/heads/main/992973417865696516.jpg",
+    BackgroundImageTransparency = 0.55,
+    Size = UDim2.fromOffset(680, 460),
+    MinSize = Vector2.new(560, 350),
+    MaxSize = Vector2.new(850, 560),
+    ToggleKey = Enum.KeyCode.RightShift,
+    Resizable = true,
+    AutoScale = true,
+    NewElements = true,
+    HideSearchBar = false,
+    ScrollBarEnabled = false,
+    SideBarWidth = 200,
+    Topbar = {Height = 44, ButtonsType = "Default"},
+    OpenButton = {
+        Title = "DXLAN FARM",
+        Icon = "rbxassetid://YOUR_ICON",
+        CornerRadius = UDim.new(1, 0),
+        StrokeThickness = 3,
+        Enabled = true,
+        Draggable = true,
+        OnlyMobile = false,
+        Scale = 1,
+        Color = ColorSequence.new(Color3.fromHex("#110070"), Color3.fromHex("#300364")),
+    },
+    User = {
+        Enabled = true,
+        Anonymous = false,
+        Callback = function() end,
+    },
+})
+
+local v12 = v11:Section({Title = "# DXLAN FARM", Icon = "", Opened = true})
+
+local tbl8 = {
+    inicio = v12:Tab({Title = "Inicio", Icon = "solar:home-bold"}),
+    aimbot = v12:Tab({Title = "Aimbot", Icon = "solar:target-bold"}),
+    farm = v12:Tab({Title = "Auto Farm", Icon = "solar:leaf-bold"}),
+    route = v12:Tab({Title = "Ruta Farm", Icon = "solar:map-bold"}),
+    settings = v12:Tab({Title = "Ajustes", Icon = "solar:settings-bold"}),
+}
+
+pcall(function()
+    tbl8.inicio:Select()
+end)
+
+tbl8.inicio:Section({
+    Title = "Creditos",
+    Icon = "solar:cup-star-bold",
+    Opened = true,
+})
+
+tbl8.inicio:Paragraph({
+    Title = "Hecho por DXLAN y Z",
+    Desc = "En honor a Z.\nGracias por todo.",
+    Image = "rbxthumb://type=AvatarHeadShot&id=" .. localPlayer.UserId .. "&w=420&h=420",
+    ImageSize = 48,
+})
+
+tbl8.inicio:Section({
+    Title = "Este script es gratis",
+    Icon = "solar:danger-triangle-bold",
+    Opened = true,
+})
+
+tbl8.inicio:Paragraph({
+    Title = "Si te lo vendieron, te estafaron",
+    Desc = "Este script es 100% gratuito.\nNadie tiene permiso de venderlo.\nSi pagaste por el, te estafaron.",
+})
+
+tbl8.inicio:Section({
+    Title = "Modo streaming",
+    Icon = "solar:incognito-bold",
+    Opened = true,
+})
+
+tbl8.inicio:Paragraph({
+    Title = "Usuario: DXLAN ON TOP",
+    Desc = "Identidad oculta para streaming.",
+    Image = "rbxthumb://type=AvatarHeadShot&id=" .. localPlayer.UserId .. "&w=420&h=420",
+    ImageSize = 48,
+})
+
+tbl8.inicio:Toggle({
+    Title = "Spoof DXLAN ON TOP",
+    Value = tbl.Enabled,
+    Callback = function(enabled)
+        tbl.Enabled = enabled
+
+        if enabled then
+            fn7()
+        else
+            fn6()
+        end
+    end,
+})
+
+tbl8.inicio:Slider({
+    Title = "Velocidad RGB",
+    Step = 0.05,
+    Value = {Min = 0.05, Max = 2, Default = tbl.Speed},
+    Callback = function(speed)
+        tbl.Speed = speed
+    end,
+})
+
+tbl8.inicio:Button({
+    Title = "Re-aplicar spoof",
+    Callback = function()
+        fn7()
+    end,
+})
+
+tbl8.inicio:Section({
+    Title = "Discord",
+    Icon = "solar:chat-round-bold",
+    Opened = true,
+})
+
+tbl8.inicio:Paragraph({
+    Title = "discord.gg/kAenXEMaT",
+    Desc = "Actualizaciones, soporte y scripts nuevos.",
+})
+
+tbl8.inicio:Button({
+    Title = "Copiar link del Discord",
+    Callback = function()
+        if setclipboard then
+            setclipboard("https://discord.gg/kAenXEMaT")
+        end
+    end,
+})
+
+tbl8.inicio:Section({
+    Title = "TikTok",
+    Icon = "solar:videocamera-record-bold",
+    Opened = true,
+})
+
+tbl8.inicio:Paragraph({Title = "@carlosvlq02", Desc = "tiktok.com/@carlosvlq02"})
+
+tbl8.inicio:Button({
+    Title = "Copiar link de TikTok",
+    Callback = function()
+        if setclipboard then
+            setclipboard("https://www.tiktok.com/@carlosvlq02")
+        end
+    end,
+})
+
+tbl8.inicio:Section({Title = "Servidor", Icon = "solar:server-bold"})
+local str2 = "Desconocido"
+
+pcall(function()
+    str2 = game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId).Name
+end)
+
+tbl8.inicio:Paragraph({
+    Title = str2,
+    Desc = "Place ID: " .. game.PlaceId,
+    Image = "rbxthumb://type=GameIcon&id=" .. game.GameId .. "&w=150&h=150",
+    ImageSize = 48,
+})
+
+tbl8.aimbot:Section({
+    Title = "Camera lock",
+    Icon = "solar:target-bold",
+    Opened = true,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Camera Lock (Q)",
+    Value = tbl4.Lock,
+    Callback = function(lock)
+        tbl4.Lock = lock
+
+        if lock then
+            v8.Text = "Lock: ON | Target: None"
+        else
+            v9 = nil
+            v8.Text = "Lock: OFF"
+        end
+
+        for i = 1, 8 do
+            tbl6[i].Visible = tbl4.Lock
+        end
+    end,
+})
+
+tbl8.aimbot:Dropdown({
+    Title = "Priority",
+    Values = {"Crosshair", "Distance", "Health", "Threat"},
+    Value = tbl4.Priority,
+    Callback = function(priority)
+        tbl4.Priority = priority
+    end,
+})
+
+tbl8.aimbot:Dropdown({
+    Title = "Aim part",
+    Values = {"Head", "Torso", "Leg", "Nearest", "Random"},
+    Value = tbl4.Part,
+    Callback = function(part)
+        tbl4.Part = part
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "FOV size",
+    Step = 1,
+    Value = {Min = tbl4.MinFOV, Max = tbl4.MaxFOV, Default = tbl4.FOV},
+    Callback = function(fov)
+        tbl4.FOV = fov
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Max distance",
+    Step = 5,
+    Value = {
+        Min = tbl4.MinDist,
+        Max = tbl4.MaxDistLimit,
+        Default = tbl4.MaxDist,
+    },
+    Callback = function(maxDist)
+        tbl4.MaxDist = maxDist
+    end,
+})
+
+tbl8.aimbot:Section({
+    Title = "Behavior",
+    Icon = "solar:settings-bold",
+    Opened = true,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Wall check",
+    Value = tbl4.Wall,
+    Callback = function(wall)
+        tbl4.Wall = wall
+    end,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Team check",
+    Value = tbl4.TeamCheck,
+    Callback = function(teamCheck)
+        tbl4.TeamCheck = teamCheck
+    end,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Friend check",
+    Value = tbl4.FriendCheck,
+    Callback = function(friendCheck)
+        tbl4.FriendCheck = friendCheck
+    end,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Sticky target",
+    Value = tbl4.Keep,
+    Callback = function(keep)
+        tbl4.Keep = keep
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Sticky margin",
+    Step = 1,
+    Value = {Min = 0, Max = 100, Default = tbl4.StickyMargin},
+    Callback = function(stickyMargin)
+        tbl4.StickyMargin = stickyMargin
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Deadzone (px)",
+    Step = 1,
+    Value = {Min = 0, Max = 30, Default = tbl4.Deadzone},
+    Callback = function(deadzone)
+        tbl4.Deadzone = deadzone
+    end,
+})
+
+tbl8.aimbot:Section({
+    Title = "Smoothing",
+    Icon = "solar:ruler-bold",
+    Opened = true,
+})
+
+tbl8.aimbot:Dropdown({
+    Title = "Easing",
+    Values = {
+        "Linear",
+        "Exponential",
+        "SmoothStep",
+        "OutQuad",
+        "OutCubic",
+        "InOutQuad",
+    },
+    Value = tbl4.Easing,
+    Callback = function(easing)
+        tbl4.Easing = easing
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Smoothness",
+    Step = 0.01,
+    Value = {Min = tbl4.MinSm, Max = tbl4.MaxSm, Default = tbl4.Smooth},
+    Callback = function(smooth)
+        tbl4.Smooth = smooth
+    end,
+})
+
+tbl8.aimbot:Section({
+    Title = "Prediction",
+    Icon = "solar:graph-bold",
+    Opened = true,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Enable prediction",
+    Value = tbl4.Prediction,
+    Callback = function(prediction)
+        tbl4.Prediction = prediction
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Prediction factor",
+    Step = 0.01,
+    Value = {
+        Min = tbl4.MinPred,
+        Max = tbl4.MaxPred,
+        Default = tbl4.PredictionFactor,
+    },
+    Callback = function(predictionFactor)
+        tbl4.PredictionFactor = predictionFactor
+    end,
+})
+
+tbl8.aimbot:Section({
+    Title = "Humanization",
+    Icon = "solar:user-bold",
+    Opened = true,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Enable humanization",
+    Value = tbl4.Humanize,
+    Callback = function(humanize)
+        tbl4.Humanize = humanize
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Amount",
+    Step = 0.01,
+    Value = {
+        Min = tbl4.MinHum,
+        Max = tbl4.MaxHum,
+        Default = tbl4.HumanizeAmount,
+    },
+    Callback = function(humanizeAmount)
+        tbl4.HumanizeAmount = humanizeAmount
+    end,
+})
+
+tbl8.aimbot:Section({
+    Title = "Trigger bot",
+    Icon = "solar:cursor-bold",
+    Opened = true,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Enable trigger bot",
+    Value = tbl4.TriggerBot,
+    Callback = function(triggerBot)
+        tbl4.TriggerBot = triggerBot
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Trigger delay (seg)",
+    Step = 0.01,
+    Value = {Min = 0.02, Max = 0.5, Default = tbl4.TriggerDelay},
+    Callback = function(triggerDelay)
+        tbl4.TriggerDelay = triggerDelay
+    end,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Keep walking while shooting",
+    Value = tbl4.TriggerKeepWalking,
+    Callback = function(triggerKeepWalking)
+        tbl4.TriggerKeepWalking = triggerKeepWalking
+    end,
+})
+
+tbl8.aimbot:Paragraph({
+    Title = "Click automático",
+    Desc = "Dispara cuando el crosshair está sobre el enemigo.\nCon 'Keep walking' el personaje sigue moviéndose después de disparar.",
+})
+
+tbl8.aimbot:Section({
+    Title = "Friends",
+    Icon = "solar:users-group-rounded-bold",
+    Opened = false,
+})
+
+tbl8.aimbot:Input({
+    Title = "Friend names (coma)",
+    Value = "",
+    Callback = function(arg)
+        tbl5 = {}
+        local str3 = arg or ""
+
+        for match in string.gmatch(str3, "([^,]+)") do
+            local str4 = match:gsub("^%s+", ""):gsub("%s+$", ""):lower()
+
+            if str4 ~= "" then
+                tbl5[str4] = true
+            end
+        end
+    end,
+})
+
+tbl8.aimbot:Section({Title = "ESP", Icon = "solar:eye-bold"})
+
+tbl8.aimbot:Toggle({
+    Title = "ESP",
+    Value = tbl4.ESP,
+    Callback = function(esp)
+        tbl4.ESP = esp
+    end,
+})
+
+tbl8.aimbot:Section({Title = "Hitbox", Icon = "solar:box-bold"})
+
+tbl8.aimbot:Toggle({
+    Title = "Enable hitbox",
+    Value = tbl4.Hitbox,
+    Callback = function(hitbox)
+        tbl4.Hitbox = hitbox
+
+        if not hitbox then
+            for i, player in ipairs(Players:GetPlayers()) do
+                if player.Character then
+                    fn28(player.Character)
+                end
+            end
+        end
+    end,
+})
+
+tbl8.aimbot:Dropdown({
+    Title = "Hitbox part",
+    Values = {"Head", "Torso", "Leg", "All", "Random"},
+    Value = tbl4.HitboxPart,
+    Callback = function(hitboxPart)
+        tbl4.HitboxPart = hitboxPart
+        obj2 = setmetatable({}, {__mode = "k"})
+
+        for i, player in ipairs(Players:GetPlayers()) do
+            if player.Character then
+                fn28(player.Character)
+            end
+        end
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Hitbox size",
+    Step = 0.1,
+    Value = {Min = tbl4.MinHB, Max = tbl4.MaxHB, Default = tbl4.HBSize},
+    Callback = function(hbSize)
+        tbl4.HBSize = hbSize
+    end,
+})
+
+tbl8.aimbot:Paragraph({
+    Title = "Random = una parte aleatoria por jugador",
+    Desc = "Se fija al aparecer y se mantiene estable hasta que cambies de ajuste o respawnee el jugador.",
+})
+
+tbl8.aimbot:Section({Title = "Movimiento", Icon = "solar:running-bold"})
+
+tbl8.aimbot:Toggle({
+    Title = "Speed hack",
+    Value = tbl4.SpeedHack,
+    Callback = function(speedHack)
+        tbl4.SpeedHack = speedHack
+
+        if not speedHack then
+            fn29()
+        end
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Walk speed",
+    Step = 1,
+    Value = {Min = 16, Max = 150, Default = tbl4.RunSpd},
+    Callback = function(runSpd)
+        tbl4.RunSpd = runSpd
+    end,
+})
+
+tbl8.aimbot:Toggle({
+    Title = "Jump hack",
+    Value = tbl4.JumpHack,
+    Callback = function(jumpHack)
+        tbl4.JumpHack = jumpHack
+
+        if not jumpHack then
+            fn30()
+        end
+    end,
+})
+
+tbl8.aimbot:Slider({
+    Title = "Jump power",
+    Step = 1,
+    Value = {Min = 50, Max = 200, Default = tbl4.JumpVal},
+    Callback = function(jumpVal)
+        tbl4.JumpVal = jumpVal
+    end,
+})
+
+tbl8.farm:Section({
+    Title = "Auto fish",
+    Icon = "solar:fish-bold",
+    Opened = true,
+})
+
+tbl8.farm:Toggle({
+    Title = "Auto Fish",
+    Desc = "Necesitas lanzar la cana una vez a mano",
+    Value = false,
+    Callback = function(arg)
+        flag5 = arg
+
+        if arg and not v4 then
+            warn("Lanza la cana a mano una vez antes de activar Auto Fish")
+        end
+    end,
+})
+
+tbl8.farm:Section({
+    Title = "Auto farm",
+    Icon = "solar:leaf-bold",
+    Opened = true,
+})
+
+tbl8.farm:Toggle({
+    Title = "Auto Farm",
+    Value = false,
+    Callback = function(arg)
+        flag6 = arg
+        n = 0
+
+        if arg and not v3 then
+            warn("Remoto de farm no encontrado")
+        end
+    end,
+})
+
+tbl8.farm:Slider({
+    Title = "Radio (studs)",
+    Step = 1,
+    Value = {Min = 10, Max = 200, Default = n2},
+    Callback = function(arg)
+        n2 = arg
+    end,
+})
+
+tbl8.farm:Slider({
+    Title = "Intervalo (segundos)",
+    Step = 0.1,
+    Value = {Min = 0.5, Max = 5, Default = n3},
+    Callback = function(arg)
+        n3 = arg
+    end,
+})
+
+tbl8.route:Section({
+    Title = "Zona",
+    Icon = "solar:map-point-bold",
+    Opened = true,
+})
+
+tbl8.route:Dropdown({
+    Title = "Zona de pesca",
+    Values = {"Nivel 0", "Nivel 10", "Nivel 20", "Nivel 70", "Nivel 85"},
+    Value = "Nivel 0",
+    Callback = function(arg)
+        if tbl3[arg] then
+            str = arg
+        end
+    end,
+})
+
+tbl8.route:Button({
+    Title = "Buscar silla libre",
+    Callback = function()
+        if not fn16() then
+            warn("No hay silla libre")
+        end
+    end,
+})
+
+tbl8.route:Button({
+    Title = "Ir a zona",
+    Callback = function()
+        fn15(tbl3[str])
+    end,
+})
+
+tbl8.route:Button({
+    Title = "Ir al vendedor",
+    Callback = function()
+        fn15(vector)
+    end,
+})
+
+tbl8.route:Section({
+    Title = "Ciclo",
+    Icon = "solar:refresh-bold",
+    Opened = true,
+})
+
+tbl8.route:Slider({
+    Title = "Tiempo de pesca (seg)",
+    Step = 5,
+    Value = {Min = 30, Max = 600, Default = 180},
+    Callback = function(arg)
+        n4 = arg
+    end,
+})
+
+tbl8.route:Slider({
+    Title = "Espera vendedor (seg)",
+    Step = 1,
+    Value = {Min = 5, Max = 60, Default = 10},
+    Callback = function(arg)
+        n5 = arg
+    end,
+})
+
+tbl8.route:Toggle({
+    Title = "Activar ciclo",
+    Value = false,
+    Callback = function(arg)
+        flag8 = arg
+        if not arg then
+            return
+        end
+
+        task.spawn(function()
+            while flag8 do
+                local v13 = tbl3[str]
+                fn15(v13)
+                if not fn17(n4) then
+                    break
+                end
+                fn15(vector)
+                if not fn17(n5) then
+                    break
+                end
+                fn15(v13)
+                task.wait(1)
+            end
+
+            flag8 = false
+        end)
+    end,
+})
+
+tbl8.settings:Dropdown({
+    Title = "Theme",
+    Values = (function()
+        local tbl9 = {}
+
+        for k in pairs(lib:GetThemes()) do
+            table.insert(tbl9, k)
+        end
+
+        table.sort(tbl9)
+        return tbl9
+    end)(),
+    Value = lib:GetCurrentTheme(),
+    Callback = function(arg)
+        lib:SetTheme(arg)
+    end,
+})
+
+tbl8.settings:Toggle({
+    Title = "Acrylic",
+    Value = true,
+    Callback = function(arg)
+        pcall(function()
+            lib:ToggleAcrylic(arg)
+        end)
+    end,
+})
+
+tbl8.settings:Toggle({
+    Title = "Transparent",
+    Value = true,
+    Callback = function(arg)
+        v11:ToggleTransparency(arg)
+    end,
+})
+
+local rightShift = Enum.KeyCode.RightShift
+
+tbl8.settings:Keybind({
+    Title = "Toggle UI key",
+    Value = rightShift,
+    Callback = function(arg)
+        local flag9 = typeof(arg) == "EnumItem" and arg or Enum.KeyCode[arg]
+        rightShift = flag9
+        v11:SetToggleKey(rightShift)
+    end,
+})
+
+UserInputService.InputBegan:Connect(function(input)
+    if input.KeyCode == rightShift then
+        v11:Toggle()
+    end
+end)
+
+local connection4 = UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if not gameProcessed and input.KeyCode == tbl4.Key then
+        local lock
+
+        if tbl4.Lock then
+            lock = false
+        else
+            lock = true
+        end
+
+        tbl4.Lock = lock
+
+        if tbl4.Lock then
+            v8.Text = "Lock: ON | Target: None"
+        else
+            v9 = nil
+            v8.Text = "Lock: OFF"
+        end
+
+        for i = 1, 8 do
+            tbl6[i].Visible = tbl4.Lock
+        end
+    end
+end)
+
+local connection5 = RunService.Heartbeat:Connect(function()
+    local character = localPlayer.Character
+    local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+
+    if humanoid and humanoid.MoveDirection.Magnitude > 0.1 then
+        vector2 = humanoid.MoveDirection
+        n6 = os.clock()
+    end
+
+    if humanoid and humanoid.Health > 0 then
+        if tbl4.SpeedHack then
+            if not walkSpeed and humanoid.WalkSpeed ~= tbl4.RunSpd then
+                walkSpeed = humanoid.WalkSpeed
+            end
+
+            humanoid.WalkSpeed = tbl4.RunSpd
+        end
+
+        if tbl4.JumpHack then
+            if not jumpPower and humanoid.JumpPower ~= tbl4.JumpVal then
+                jumpPower = humanoid.JumpPower
+            end
+
+            humanoid.UseJumpPower = true
+            humanoid.JumpPower = tbl4.JumpVal
+        end
+    end
+
+    local currentCamera = workspace.CurrentCamera
+    if not currentCamera then
+        return
+    end
+    local viewportSize = currentCamera.ViewportSize
+    local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
+    local vector22 = Vector2.new(viewportSize.X * 0.56, viewportSize.Y - 12)
+    local v13, v14, v15 = pairs(tbl7)
+    local v16 = v15
+    local v17 = v13
+    local v18 = v14
+
+    while true do
+        local v19, v20 = v17(v18, v16)
+        if v19 == nil then
+            break
+        end
+        v16 = v19
+        local character2 = v19.Character
+        local humanoid2 = character2 and character2:FindFirstChildOfClass("Humanoid")
+        local head = character2
+
+        if character2 then
+            local humanoidRootPart2 = character2:FindFirstChild("HumanoidRootPart")
+            head = humanoidRootPart2 or character2:FindFirstChild("Head")
+        end
+
+        local esp = tbl4.ESP
+        local enabled = esp and character2 and humanoid2 and humanoid2.Health > 0 and head
+
+        if enabled then
+            if humanoidRootPart then
+                enabled = false
+            else
+                enabled = true
+            end
+
+            if not enabled then
+                enabled = (head.Position - humanoidRootPart.Position).Magnitude <= tbl4.ESPDist
+            end
+        end
+
+        v20.hl.Enabled = enabled
+        v20.nameBb.Enabled = enabled
+        v20.sideBb.Enabled = enabled
+        v20.t1.Visible = false
+        v20.t2.Visible = false
+
+        if enabled then
+            local v21, v22 = fn25(v19, character2)
+            local v23 = v21 and color2 or color
+            local n9 = math.max(humanoid2.MaxHealth, 1)
+            local n10 = math.clamp(humanoid2.Health, 0, n9)
+            local n11 = n10 / n9
+            v20.hpFill.Size = UDim2.new(n11, 0, 1, 0)
+            v20.hpFill.BackgroundColor3 = fn23(n11)
+            v20.hpLbl.Text = string.format("%d/%d", math.floor(n10 + 0.5), math.floor(n9 + 0.5))
+            v20.hl.Adornee = character2
+            local nameBb = v20.nameBb
+            local head2 = character2:FindFirstChild("Head")
+            local v24 = head2 or head
+            nameBb.Adornee = v24
+            v20.sideBb.Adornee = head
+            v20.hl.FillColor = v23
+            v20.hl.OutlineColor = v23
+            v20.nl.Text = v19.DisplayName
+            v20.nl.TextColor3 = v23
+            local tbl9 = {}
+
+            for i, slot in ipairs(v20.slots) do
+                local v25 = v22[i]
+                local box = slot.box
+                local visible = v25 ~= nil
+                box.Visible = visible
+
+                if v25 then
+                    slot.stroke.Color = v23
+                    local txt = slot.txt
+                    local held = v25.held
+                    local v26 = held and color2 or color
+                    txt.TextColor3 = v26
+                    slot.txt.Text = string.sub(v25.name, 1, 3)
+                    table.insert(tbl9, v25.label)
+                end
+            end
+
+            v16 = v19
+            v20.itemLbl.TextColor3 = v23
+            local itemLbl = v20.itemLbl
+            local text = v21 and table.concat(tbl9, ", ") or ""
+            itemLbl.Text = text
+            local v25, v26 = currentCamera:WorldToViewportPoint(head.Position)
+
+            if v26 and v25.Z > 0 then
+                local vector23 = Vector2.new(v25.X, v25.Y + 26)
+                fn22(v20.t1, vector22, vector23, 1.5, color3)
+
+                if v21 then
+                    fn22(v20.t2, vector22, vector23 + Vector2.new(34, -12), 1.5, color3)
+                end
+            end
+        end
+    end
+
+    local v19, v20, v21 = ipairs(Players:GetPlayers())
+    local v22 = v21
+    local v23 = v19
+    local v24 = v20
+
+    while true do
+        local v25, v26 = v23(v24, v22)
+        if v25 == nil then
+            break
+        end
+        v22 = v25
+
+        if v26 ~= localPlayer and v26.Character then
+            local character2 = v26.Character
+            local humanoid2 = character2:FindFirstChildOfClass("Humanoid")
+
+            if tbl4.Hitbox and humanoid2 and humanoid2.Health > 0 then
+                for i, v27 in ipairs(fn33(character2)) do
+                    if v27:IsA("BasePart") then
+                        if not obj[v27] then
+                            obj[v27] = {
+                                sz = v27.Size,
+                                tr = v27.Transparency,
+                                cc = v27.CanCollide,
+                                ml = v27.Massless,
+                            }
+                        end
+
+                        pcall(function()
+                            v27.Size = Vector3.one * tbl4.HBSize
+                            v27.Transparency = 0.75
+                            v27.CanCollide = false
+                            v27.Massless = true
+                        end)
+                    end
+                end
+
+                v22 = v25
+            else
+                fn28(character2)
+            end
+        end
+    end
+
+    if tbl4.TriggerBot then
+        local now = os.clock()
+        local n9 = now - n7
+        local triggerDelay = tbl4.TriggerDelay
+        local n10 = triggerDelay or 0.08
+
+        if n10 <= n9 then
+            local n11 = currentCamera.ViewportSize * 0.5
+
+            for i, player in ipairs(Players:GetPlayers()) do
+                if not fn31(player) then
+                    local character2 = player.Character
+                    if not character2 then
+                        continue
+                    end
+                    local head = character2:FindFirstChild("Head")
+                    local humanoidRootPart2 = head or character2:FindFirstChild("HumanoidRootPart")
+                    if not humanoidRootPart2 then
+                        continue
+                    end
+                    local v25, v26 = currentCamera:WorldToViewportPoint(humanoidRootPart2.Position)
+
+                    if v26 and v25.Z > 0 and (Vector2.new(v25.X, v25.Y) - n11).Magnitude < 15 then
+                        local character3 = localPlayer.Character
+                        local humanoid2 = character3 and localPlayer.Character:FindFirstChildOfClass("Humanoid")
+                        local walkSpeed2 = humanoid2 and humanoid2.WalkSpeed
+
+                        if VirtualUser then
+                            pcall(function()
+                                VirtualUser:ClickButton1(Vector2.zero)
+                            end)
+                        elseif mouse1click then
+                            pcall(function()
+                                mouse1click()
+                            end)
+                        end
+
+                        n7 = now
+
+                        if tbl4.TriggerKeepWalking and humanoid2 and humanoid2.Parent then
+                            local v27 = vector2
+                            local flag9 = v27 and v27.Magnitude > 0.1 and now - n6 < 0.5
+
+                            if flag9 then
+                                task.spawn(function()
+                                    for i2 = 1, 12 do
+                                        if not humanoid2.Parent then
+                                            break
+                                        end
+                                        humanoid2:Move(v27, false)
+
+                                        if walkSpeed2 and humanoid2.WalkSpeed < walkSpeed2 then
+                                            humanoid2.WalkSpeed = walkSpeed2
+                                        end
+
+                                        task.wait(0.016)
+                                    end
+                                end)
+                            elseif walkSpeed2 then
+                                task.delay(0.05, function()
+                                    if humanoid2.Parent and humanoid2.WalkSpeed < walkSpeed2 then
+                                        humanoid2.WalkSpeed = walkSpeed2
+                                    end
+                                end)
+                            end
+                        end
+
+                        break
+                    end
+                end
+            end
+        end
+    end
+end)
+
+RunService:BindToRenderStep("OctagonCamLock", Enum.RenderPriority.Camera.Value + 1, function()
+    local currentCamera = workspace.CurrentCamera
+    if not currentCamera then
+        return
+    end
+    local viewportSize = currentCamera.ViewportSize
+    local rainbow = tbl4.Rainbow
+    local color4 = rainbow and Color3.fromHSV(os.clock() * tbl4.Speed % 1, 1, 1) or tbl4.Col
+    local tbl9 = {}
+
+    for i = 0, 7 do
+        local v13 = math.rad(i * 45 - 22.5)
+        tbl9[i + 1] = Vector2.new(viewportSize.X * 0.5 + math.cos(v13) * tbl4.FOV, viewportSize.Y * 0.5 + math.sin(v13) * tbl4.FOV)
+    end
+
+    for i = 1, 8 do
+        fn22(tbl6[i], tbl9[i], tbl9[i % 8 + 1], 1.5, color4)
+        tbl6[i].Visible = tbl4.Lock
+    end
+
+    if not tbl4.Lock then
+        v8.Text = "Lock: OFF"
+        return
+    end
+    local v13, v14, v15 = fn37(currentCamera)
+
+    if v13 and v14 then
+        v8.Text = "Lock: ON | " .. v14.DisplayName
+        local n9 = currentCamera.ViewportSize * 0.5
+        local worldToViewportPoint = currentCamera.WorldToViewportPoint
+        local position = v15 or v13.Position
+        local v16, v17 = worldToViewportPoint(currentCamera, position)
+
+        if v17 and v16.Z > 0 then
+            local magnitude = (Vector2.new(v16.X, v16.Y) - n9).Magnitude
+
+            if tbl4.Deadzone < magnitude then
+                local position2 = v15 or v13.Position
+                local n10 = position2 + fn35()
+                currentCamera.CFrame = fn38(currentCamera, CFrame.lookAt(currentCamera.CFrame.Position, n10), tbl4.Smooth, tbl4.Easing)
+            end
+        end
+    else
+        v8.Text = "Lock: ON | Target: None"
+    end
+end)
+
+if getgenv then
+    getgenv().OctHBConn = connection5
+    getgenv().OctFOVInput = connection4
+    getgenv().OctCharConn = connection3
+    getgenv().OctFOVGui = ScreenGui
+    getgenv().OctESPFolder = Folder
+    getgenv().OctPlrAdded = connection
+    getgenv().OctPlrRemoving = connection2
+    getgenv().DXLAN_Spoof = v
+end
+
+lib:Notify({Title = "DXLAN FARM", Content = "Listo. Script gratis."})
+lib:SetNotificationLower(true)
+print("DXLAN FARM cargado - gratis, no lo compres")
+print("discord.gg/kAenXEMaT")
+print("tiktok.com/@carlosvlq02")
